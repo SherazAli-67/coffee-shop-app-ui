@@ -9,7 +9,8 @@ void main() {
   testWidgets('onboarding route is the initial screen', (tester) async {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
-    expect(find.text(StringConst.onboardingPlaceholder), findsOneWidget);
+    expect(find.text(StringConst.onboardingTitle), findsOneWidget);
+    expect(find.text(StringConst.getStarted), findsOneWidget);
   });
 
   testWidgets('get started navigates to home placeholder', (tester) async {
