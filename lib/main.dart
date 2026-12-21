@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'constants/string_const.dart';
 import 'core/app_colors.dart';
+import 'core/app_textstyles.dart';
 import 'routing/router.dart';
 
 void main() {
@@ -15,7 +16,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: StringConst.appTitle,
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: AppColors.blackColor)),
+      theme: ThemeData(
+        fontFamily: AppTextStyles.sora,
+        scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
+        colorScheme: .fromSeed(
+          seedColor: AppColors.primaryOrangeColor,
+          primary: AppColors.primaryOrangeColor,
+          surface: AppColors.whiteColor,
+        ),
+      ),
       routerConfig: AppRouter.router,
     );
   }
