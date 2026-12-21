@@ -20,6 +20,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(StringConst.onboardingTitle), findsOneWidget);
     expect(find.text(StringConst.getStarted), findsOneWidget);
+    expect(tester.binding.transientCallbackCount, 0);
   });
 
   testWidgets('get started navigates to home', (tester) async {
