@@ -30,6 +30,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(StringConst.locationValue), findsOneWidget);
     expect(find.text(StringConst.searchHint), findsOneWidget);
+    await tester.tap(find.text(StringConst.categoryMachiato));
+    await tester.pumpAndSettle();
+    expect(find.text(StringConst.categoryMachiato), findsWidgets);
+    expect(tester.binding.transientCallbackCount, 0);
   });
 
   testWidgets('home product opens detail screen', (tester) async {

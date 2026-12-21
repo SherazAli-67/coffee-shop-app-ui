@@ -191,7 +191,11 @@ class HomeScreen extends StatelessWidget {
           final selected = category.id == home.selectedCategoryId;
           return GestureDetector(
             onTap: () => home.selectCategory(category.id),
-            child: Container(
+            child: AnimatedContainer(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
               padding: .symmetric(
                 horizontal: NumberConstant.categoryChipHorizontalPadding,
                 vertical: NumberConstant.categoryChipVerticalPadding,
@@ -238,19 +242,36 @@ class HomeScreen extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         final product = products[index];
-        return ProductCard(
-          product: product,
-          wide: index.isOdd,
-          onTap: () => context.goNamed(
-            AppRouter.detailName,
-            pathParameters: {'id': product.id},
-          ),
-          onAdd: () {
-            shop.addToCart(product);
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text(StringConst.addedToCart)),
+        final reduceMotion = MediaQuery.disableAnimationsOf(context);
+        return TweenAnimationBuilder<double>(
+          tween: Tween(begin: reduceMotion ? 1 : 0, end: 1),
+          duration: reduceMotion
+              ? Duration.zero
+              : Duration(milliseconds: 280 + (index * 70)),
+          curve: Curves.easeOut,
+          builder: (context, value, child) {
+            return Opacity(
+              opacity: value,
+              child: Transform.translate(
+                offset: Offset(0, 16 * (1 - value)),
+                child: child,
+              ),
             );
           },
+          child: ProductCard(
+            product: product,
+            wide: index.isOdd,
+            onTap: () => context.goNamed(
+              AppRouter.detailName,
+              pathParameters: {'id': product.id},
+            ),
+            onAdd: () {
+              shop.addToCart(product);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text(StringConst.addedToCart)),
+              );
+            },
+          ),
         );
       },
     );
