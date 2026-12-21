@@ -44,6 +44,7 @@ void main() {
     await tester.tap(find.text(StringConst.productCappuccino).first);
     await tester.pumpAndSettle();
     expect(find.text(StringConst.espressoCoffee), findsOneWidget);
+    expect(find.textContaining('4.5'), findsWidgets);
     expect(find.text(StringConst.buyNow), findsOneWidget);
     await tester.ensureVisible(find.textContaining(StringConst.readMore));
     await tester.tap(find.textContaining(StringConst.readMore));
@@ -59,11 +60,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(StringConst.productCappuccino).first);
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -240));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(StringConst.sizeLarge));
     await tester.pumpAndSettle();
     await tester.tap(find.text(StringConst.buyNow));
     await tester.pumpAndSettle();
     expect(find.text(StringConst.cartTitle), findsOneWidget);
-    expect(find.text(StringConst.productCappuccino), findsOneWidget);
+    expect(find.text(StringConst.espressoCoffee), findsOneWidget);
   });
 }

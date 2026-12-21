@@ -1,10 +1,6 @@
 class StringConst {
   static const appTitle = 'Coffee Shop App';
-  static const onboardingPlaceholder = 'Onboarding';
-  static const homePlaceholder = 'Home';
-  static const detailPlaceholder = 'Detail';
   static const getStarted = 'Get Started';
-  static const openDetail = 'Open detail';
   static const onboardingTitle = 'Time for a coffee break....';
   static const onboardingBody =
       'Your daily dose of fresh brew delivered to your doorstep. Start your coffee journey now!';

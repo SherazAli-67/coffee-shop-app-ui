@@ -66,16 +66,13 @@ class DetailScreen extends StatelessWidget {
                         _buildTitleRow(product),
                         const Divider(color: AppColors.dividerColor, height: 1),
                         _buildDescription(context, detail),
+                        _buildSizes(context, detail),
                       ],
                     ),
                   ),
                 ),
               ],
             ),
-          ),
-          Padding(
-            padding: .symmetric(horizontal: NumberConstant.horizontalPadding),
-            child: _buildSizes(context, detail),
           ),
           SafeArea(
             top: false,
@@ -214,7 +211,7 @@ class DetailScreen extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(
-                    text: '${product.formattedRating} ',
+                    text: '${product.formattedDetailRating} ',
                     style: AppTextStyles.detailRating,
                   ),
                   TextSpan(

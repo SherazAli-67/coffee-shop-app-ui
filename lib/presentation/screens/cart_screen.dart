@@ -5,6 +5,7 @@ import '../../constants/number_constant.dart';
 import '../../constants/string_const.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_textstyles.dart';
+import '../../core/asset_res.dart';
 import '../providers/shop_provider.dart';
 import '../widgets/primary_button.dart';
 
@@ -50,7 +51,9 @@ class CartScreen extends StatelessWidget {
                                   NumberConstant.productImageRadius,
                                 ),
                                 child: Image.asset(
-                                  item.product.image,
+                                  item.product.id == '1'
+                                      ? AssetRes.detailHero
+                                      : item.product.image,
                                   width: 64,
                                   height: 64,
                                   fit: .cover,
@@ -62,7 +65,7 @@ class CartScreen extends StatelessWidget {
                                   spacing: 4,
                                   children: [
                                     Text(
-                                      item.product.name,
+                                      item.product.detailName,
                                       style: AppTextStyles.productTitle,
                                     ),
                                     Text(
@@ -81,11 +84,25 @@ class CartScreen extends StatelessWidget {
                         },
                       ),
               ),
-              if (shop.cartItems.isNotEmpty)
+              if (shop.cartItems.isNotEmpty) ...[
+                Row(
+                  children: [
+                    Text(
+                      StringConst.priceLabel,
+                      style: AppTextStyles.priceLabel,
+                    ),
+                    const Spacer(),
+                    Text(
+                      '\$ ${shop.cartTotal.toStringAsFixed(2)}',
+                      style: AppTextStyles.detailPrice,
+                    ),
+                  ],
+                ),
                 PrimaryButton(
                   label: StringConst.buyNow,
                   onPressed: shop.clearCart,
                 ),
+              ],
             ],
           ),
         ),

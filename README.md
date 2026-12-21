@@ -38,6 +38,6 @@ Favorite, cart, and notifications appear as home tab icons in the Figma file wit
 
 Images and icons were exported from the authorized Figma file. The home card image `assets/images/coffee_cappuccino_chocolate.png` includes a Netmeds watermark that is present in the source Figma fill. Status bar chrome from the frames is left to the platform.
 
-The Figma file had no prototype interactions, motion tracks, or design variables. Screen motion is limited to subtle entrance and selection feedback, and it respects reduced-motion settings.
+The Figma file had no prototype interactions, motion tracks, or design variables. Screen motion is limited to subtle entrance and selection feedback, and it respects reduced-motion settings. The detail hero uses the designed 375px image, so size chips can sit below the first viewport on a 375x812 frame and remain reachable by scrolling. Home cards keep the Figma spelling "Cappucino".
 
 Linux validation covers analyze, widget tests, and web build. iOS and macOS runtime were not exercised on this Linux environment.

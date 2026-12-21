@@ -6,6 +6,7 @@ class ProductModel {
     required this.subtitle,
     required this.price,
     required this.rating,
+    required this.detailRating,
     required this.reviewCount,
     required this.image,
     required this.categoryId,
@@ -18,6 +19,7 @@ class ProductModel {
   final String subtitle;
   final double price;
   final double rating;
+  final double detailRating;
   final int reviewCount;
   final String image;
   final String categoryId;
@@ -25,4 +27,5 @@ class ProductModel {
 
   String get formattedPrice => '\$ ${price.toStringAsFixed(2)}';
   String get formattedRating => rating.toStringAsFixed(1);
+  String get formattedDetailRating => detailRating.toStringAsFixed(1);
 }

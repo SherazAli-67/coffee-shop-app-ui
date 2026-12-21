@@ -74,6 +74,7 @@ class HomeScreen extends StatelessWidget {
                   0,
                 ),
                 child: Row(
+                  crossAxisAlignment: .center,
                   children: [
                     Expanded(
                       child: Column(
@@ -268,7 +269,11 @@ class HomeScreen extends StatelessWidget {
             onAdd: () {
               shop.addToCart(product);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text(StringConst.addedToCart)),
+                const SnackBar(
+                  content: Text(StringConst.addedToCart),
+                  behavior: .floating,
+                  margin: .fromLTRB(16, 0, 16, 16),
+                ),
               );
             },
           ),
