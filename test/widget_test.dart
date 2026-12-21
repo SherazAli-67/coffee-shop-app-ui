@@ -45,6 +45,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(StringConst.espressoCoffee), findsOneWidget);
     expect(find.text(StringConst.buyNow), findsOneWidget);
+    await tester.ensureVisible(find.textContaining(StringConst.readMore));
+    await tester.tap(find.textContaining(StringConst.readMore));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(StringConst.readLess), findsOneWidget);
+    expect(tester.binding.transientCallbackCount, 0);
   });
 
   testWidgets('detail size and buy now reach the cart', (tester) async {

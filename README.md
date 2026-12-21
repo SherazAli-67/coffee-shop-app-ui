@@ -22,12 +22,22 @@ flutter run
 ```bash
 flutter analyze
 flutter test
+flutter build web
 ```
 
-## Current status
+## Screens
 
-Day 1 scaffold, routing placeholders, and design assets are in place. Screen UI is scheduled for Day 2.
+- Onboarding
+- Home with category filters, search, and product cards
+- Product detail with size selection
+- Favorite, cart, and notifications tabs
+
+Favorite, cart, and notifications appear as home tab icons in the Figma file without dedicated frames. Those tabs use the same tokens and local data.
 
 ## Asset notes
 
 Images and icons were exported from the authorized Figma file. The home card image `assets/images/coffee_cappuccino_chocolate.png` includes a Netmeds watermark that is present in the source Figma fill. Status bar chrome from the frames is left to the platform.
+
+The Figma file had no prototype interactions, motion tracks, or design variables. Screen motion is limited to subtle entrance and selection feedback, and it respects reduced-motion settings.
+
+Linux validation covers analyze, widget tests, and web build. iOS and macOS runtime were not exercised on this Linux environment.

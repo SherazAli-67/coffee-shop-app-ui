@@ -34,21 +34,40 @@ class DetailScreen extends StatelessWidget {
               padding: .zero,
               children: [
                 _buildHero(context, product, shop),
-                Padding(
-                  padding: .fromLTRB(
-                    NumberConstant.horizontalPadding,
-                    12,
-                    NumberConstant.horizontalPadding,
-                    8,
+                TweenAnimationBuilder<double>(
+                  tween: Tween(
+                    begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0,
+                    end: 1,
                   ),
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    spacing: NumberConstant.detailSectionGap,
-                    children: [
-                      _buildTitleRow(product),
-                      const Divider(color: AppColors.dividerColor, height: 1),
-                      _buildDescription(detail),
-                    ],
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 360),
+                  curve: Curves.easeOut,
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.translate(
+                        offset: Offset(0, 12 * (1 - value)),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Padding(
+                    padding: .fromLTRB(
+                      NumberConstant.horizontalPadding,
+                      12,
+                      NumberConstant.horizontalPadding,
+                      8,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: .start,
+                      spacing: NumberConstant.detailSectionGap,
+                      children: [
+                        _buildTitleRow(product),
+                        const Divider(color: AppColors.dividerColor, height: 1),
+                        _buildDescription(context, detail),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -56,7 +75,7 @@ class DetailScreen extends StatelessWidget {
           ),
           Padding(
             padding: .symmetric(horizontal: NumberConstant.horizontalPadding),
-            child: _buildSizes(detail),
+            child: _buildSizes(context, detail),
           ),
           SafeArea(
             top: false,
@@ -211,7 +230,7 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDescription(DetailProvider detail) {
+  Widget _buildDescription(BuildContext context, DetailProvider detail) {
     return Column(
       crossAxisAlignment: .start,
       spacing: NumberConstant.detailSectionGap,
@@ -219,22 +238,29 @@ class DetailScreen extends StatelessWidget {
         Text(StringConst.descriptionTitle, style: AppTextStyles.sectionTitle),
         GestureDetector(
           onTap: detail.toggleDescription,
-          child: Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: detail.descriptionExpanded
-                      ? StringConst.descriptionFull
-                      : StringConst.descriptionBody,
-                  style: AppTextStyles.detailBody,
-                ),
-                TextSpan(
-                  text: detail.descriptionExpanded
-                      ? StringConst.readLess
-                      : StringConst.readMore,
-                  style: AppTextStyles.readMore,
-                ),
-              ],
+          child: AnimatedSize(
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            alignment: .topLeft,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: detail.descriptionExpanded
+                        ? StringConst.descriptionFull
+                        : StringConst.descriptionBody,
+                    style: AppTextStyles.detailBody,
+                  ),
+                  TextSpan(
+                    text: detail.descriptionExpanded
+                        ? StringConst.readLess
+                        : StringConst.readMore,
+                    style: AppTextStyles.readMore,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -242,7 +268,7 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSizes(DetailProvider detail) {
+  Widget _buildSizes(BuildContext context, DetailProvider detail) {
     const sizes = [
       StringConst.sizeSmall,
       StringConst.sizeMedium,
@@ -259,7 +285,11 @@ class DetailScreen extends StatelessWidget {
             for (final size in sizes)
               GestureDetector(
                 onTap: () => detail.selectSize(size),
-                child: Container(
+                child: AnimatedContainer(
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 180),
+                  curve: Curves.easeOut,
                   width: NumberConstant.sizeChipWidth,
                   height: NumberConstant.sizeChipHeight,
                   alignment: .center,

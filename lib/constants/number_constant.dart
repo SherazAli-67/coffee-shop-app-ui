@@ -51,7 +51,7 @@ class NumberConstant {
   static const plusIconSize = 16.0;
   static const bottomNavHeight = 90.0;
   static const bottomNavIconSize = 24.0;
-  static const detailHeroSize = 375.0;
+  static const detailHeroSize = 300.0;
   static const detailTitleSize = 20.0;
   static const detailSubtitleGap = 10.0;
   static const detailRatingSize = 19.2;
