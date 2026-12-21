@@ -31,13 +31,29 @@ void main() {
     expect(find.text(StringConst.searchHint), findsOneWidget);
   });
 
-  testWidgets('home product opens detail placeholder', (tester) async {
+  testWidgets('home product opens detail screen', (tester) async {
     await pumpApp(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text(StringConst.getStarted));
     await tester.pumpAndSettle();
     await tester.tap(find.text(StringConst.productCappuccino).first);
     await tester.pumpAndSettle();
-    expect(find.text('${StringConst.detailPlaceholder} 1'), findsOneWidget);
+    expect(find.text(StringConst.espressoCoffee), findsOneWidget);
+    expect(find.text(StringConst.buyNow), findsOneWidget);
+  });
+
+  testWidgets('detail size and buy now reach the cart', (tester) async {
+    await pumpApp(tester);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(StringConst.getStarted));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(StringConst.productCappuccino).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(StringConst.sizeLarge));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(StringConst.buyNow));
+    await tester.pumpAndSettle();
+    expect(find.text(StringConst.cartTitle), findsOneWidget);
+    expect(find.text(StringConst.productCappuccino), findsOneWidget);
   });
 }
